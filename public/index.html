@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07101f">
+  <meta name="description" content="Math Racer is a 60-second times-tables racing game for kids. Pick the 8, 10 or 12 times table, dodge puddles, jump ramps and collect coins.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Math Racer">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <title>Math Racer</title>
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preload" href="./fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    try {
+      const profiles = JSON.parse(localStorage.getItem('math-racer-profiles-v1') || 'null');
+      const active = localStorage.getItem('math-racer-active-profile-v1') || profiles?.activeId;
+      const raw = active ? localStorage.getItem('math-racer-settings-v1:' + active) : localStorage.getItem('math-racer-settings-v1');
+      const settings = raw ? JSON.parse(raw) : {};
+      document.documentElement.dataset.theme = settings.modernStyle === false ? 'classic' : 'modern';
+    } catch {
+      document.documentElement.dataset.theme = 'modern';
+    }
+  </script>
+</head>
+<body>
+  <div class="app" id="app" data-screen="home">
+    <section class="screen screen-home" id="screen-home">
+      <div class="home-inner">
+        <header class="hero">
+          <canvas class="hero-showroom" id="hero-car" width="1040" height="600" aria-label="Your selected car in the showroom"></canvas>
+          <p class="hero-caption" id="hero-caption">Bugatti Chiron</p>
+          <h1 class="logo">Math<span>Racer</span></h1>
+          <p class="tagline">Race the road. Solve the tables. Grab the bonuses.</p>
+        </header>
+
+        <div class="home-stats" aria-label="Your progress">
+          <span class="stat-chip"><strong id="stat-streak">0</strong><small>day streak</small></span>
+          <span class="stat-chip"><strong id="stat-best">0</strong><small id="stat-best-label">best score</small></span>
+          <span class="stat-chip"><strong id="stat-stickers">0/13</strong><small>stickers</small></span>
+          <button class="stat-chip stat-chest" id="lucky-chest" type="button">
+            <strong id="chest-reward">GIFT</strong>
+            <small id="chest-label">daily gift</small>
+          </button>
+        </div>
+        <div class="xp-strip" aria-label="Driver rank">
+          <span class="xp-title" id="player-title">Rookie</span>
+          <span class="xp-bar"><i id="xp-fill"></i></span>
+          <span class="xp-value" id="player-xp">0 XP</span>
+        </div>
+
+        <section class="card car-picker" aria-labelledby="car-title">
+          <div class="car-picker-head">
+            <h2 id="car-title">Your car</h2>
+            <span class="car-picker-note" id="garage-progress">Career 0 pts</span>
+          </div>
+          <div class="selected-car">
+            <canvas class="selected-car-thumb" id="selected-car-thumb" width="320" height="190" aria-label="Selected car"></canvas>
+            <div class="selected-car-info">
+              <strong id="selected-car-name">Bugatti Chiron</strong>
+              <small id="selected-car-meta">France · Sports car</small>
+            </div>
+            <div class="selected-car-actions">
+              <button class="btn btn-soft btn-small" id="customise-car-btn" type="button">Customise</button>
+              <button class="btn btn-play btn-small" id="garage-btn" type="button">Garage</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card picker" aria-labelledby="pick-title">
+          <h2 id="pick-title">Pick your age level</h2>
+          <div class="table-options" role="radiogroup" aria-label="Times tables">
+            <button class="table-option" data-tables="8" role="radio" aria-checked="false">
+              <span class="table-number">8</span>
+              <span class="table-name">Age 8</span>
+              <span class="table-hint">2×2 to 12×12</span>
+            </button>
+            <button class="table-option" data-tables="10" role="radio" aria-checked="false">
+              <span class="table-number">10</span>
+              <span class="table-name">Age 10</span>
+              <span class="table-hint">Up to 12×12 harder</span>
+            </button>
+            <button class="table-option" data-tables="12" role="radio" aria-checked="false">
+              <span class="table-number">12</span>
+              <span class="table-name">Age 12</span>
+              <span class="table-hint">Up to 20×20</span>
+            </button>
+          </div>
+          <button class="btn btn-play btn-xl" id="play-btn">Start race</button>
+          <p class="picker-note" id="math-note">Math questions are on · 8yo: 12×12 · 10yo: harder 12×12 · 12yo: 20×20</p>
+        </section>
+
+        <nav class="home-nav" aria-label="Game menus">
+          <button class="btn btn-soft" id="home-world-btn">World</button>
+          <button class="btn btn-soft" id="home-settings-btn">Settings</button>
+          <button class="btn btn-soft" id="home-leaderboard-btn">Leaderboard</button>
+        </nav>
+        <p class="home-footnote">60-second races · No sign-up · Made for kids 8–12</p>
+      </div>
+    </section>
+
+    <section class="screen screen-page" id="screen-settings" hidden>
+      <header class="page-head">
+        <button class="icon-btn" id="settings-back" aria-label="Back to home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2>Settings</h2>
+        <button class="icon-btn home-icon" id="settings-home" aria-label="Home, with a fresh reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10 L6.5 20 L17.5 20 L17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </header>
+      <div class="page-inner">
+        <section class="card settings-card" aria-label="Game settings">
+          <label class="setting-row" for="setting-math">
+            <span class="setting-copy">
+              <strong>Math questions</strong>
+              <small>Answer gates appear on the road. Turn off for free driving: runs become practice and are not ranked.</small>
+            </span>
+            <input type="checkbox" class="switch" id="setting-math" checked>
+          </label>
+          <label class="setting-row" for="setting-modern">
+            <span class="setting-copy">
+              <strong>Modern Studio style</strong>
+              <small>Sophisticated dark interface, studio car presentation and Manrope typography. Switch off for the original bright arcade look.</small>
+            </span>
+            <input type="checkbox" class="switch" id="setting-modern" checked>
+          </label>
+          <label class="setting-row" for="setting-sound">
+            <span class="setting-copy">
+              <strong>Sound</strong>
+              <small>Engine, coins, cheers and a racing tune.</small>
+            </span>
+            <input type="checkbox" class="switch" id="setting-sound" checked>
+          </label>
+          <label class="setting-row" for="setting-koala">
+            <span class="setting-copy">
+              <strong>Koala co-driver</strong>
+              <small>Put a fluffy koala in the driver's seat of whatever car you race. Off by default.</small>
+            </span>
+            <input type="checkbox" class="switch" id="setting-koala">
+          </label>
+          <label class="setting-row" for="setting-christmas">
+            <span class="setting-copy">
+              <strong>Christmas theme</strong>
+              <small>Snow, festive music and sleigh bells, Santa hat, gift pickups, decorated gates and double coins. On by default.</small>
+            </span>
+            <input type="checkbox" class="switch" id="setting-christmas" checked>
+          </label>
+          <div class="setting-row setting-row-action">
+            <span class="setting-copy">
+              <strong>World</strong>
+              <small id="settings-world-name">Christmas Village</small>
+            </span>
+            <button class="btn btn-soft btn-small" id="settings-world-btn" type="button">Change</button>
+          </div>
+        </section>
+        <div class="settings-shortcuts">
+          <button class="btn btn-soft btn-small" id="settings-profile-btn" type="button">
+            <span>Player</span><strong id="current-profile-name">Racer</strong>
+          </button>
+          <button class="btn btn-soft btn-small" id="settings-access-btn" type="button">Accessibility</button>
+          <button class="btn btn-soft btn-small" id="install-app-btn" type="button" hidden>Install app</button>
+        </div>
+        <section class="card sticker-book-card">
+          <h3>Sticker book</h3>
+          <p class="sticker-progress" id="sticker-progress">0 of 13 stickers</p>
+          <div class="sticker-grid" id="sticker-grid"></div>
+        </section>
+        <p class="compact-help">Drag the wheel to steer · GO/SLOW or ↑/↓ · answer the gate with the right lane · brake for more thinking time.</p>
+        <p class="page-footnote">Your name, best scores and settings stay on this device until you choose to submit a score.</p>
+      </div>
+    </section>
+
+    <section class="screen screen-page" id="screen-world" hidden>
+      <header class="page-head">
+        <button class="icon-btn" id="world-back" aria-label="Back to home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2>Choose a world</h2>
+        <button class="icon-btn home-icon" id="world-home" aria-label="Home, with a fresh reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10 L6.5 20 L17.5 20 L17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </header>
+      <div class="page-inner">
+        <p class="world-note">Each route has its own sky, scenery, road surface and weather. Christmas extras are on by default and can be turned off in Settings.</p>
+        <div class="world-options" id="world-options" role="radiogroup" aria-label="Worlds"></div>
+      </div>
+    </section>
+
+    <section class="screen screen-page" id="screen-garage" hidden>
+      <header class="page-head">
+        <button class="icon-btn" id="garage-back" aria-label="Back to home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2>Garage</h2>
+        <button class="icon-btn home-icon" id="garage-home" aria-label="Home, with a fresh reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10 L6.5 20 L17.5 20 L17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </header>
+      <div class="page-inner garage-inner">
+        <div class="garage-meta">
+          <span id="garage-career">Career 0 pts</span>
+          <span id="garage-owned">6 / 30 cars</span>
+        </div>
+        <div class="garage-grid" id="garage-grid"></div>
+        <div class="garage-pager">
+          <button class="btn btn-soft btn-small" id="garage-prev" type="button">Previous</button>
+          <span id="garage-page">Page 1 / 5</span>
+          <button class="btn btn-soft btn-small" id="garage-next" type="button">Next</button>
+        </div>
+        <div class="garage-actions">
+          <button class="btn btn-soft" id="garage-info" type="button">Car info</button>
+          <button class="btn btn-play" id="garage-customise" type="button">Customise</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen-page" id="screen-customise" hidden>
+      <header class="page-head">
+        <button class="icon-btn" id="customise-back" aria-label="Back to garage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2>Customise</h2>
+        <button class="icon-btn home-icon" id="customise-home" aria-label="Home, with a fresh reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10 L6.5 20 L17.5 20 L17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </header>
+      <div class="page-inner customise-inner">
+        <canvas class="customise-preview" id="customise-preview" width="1040" height="600" aria-label="Customised car preview"></canvas>
+        <p class="customise-title" id="customise-name">Bugatti Chiron</p>
+        <section class="customise-block">
+          <h3>Paint</h3>
+          <div class="swatch-row" id="paint-swatches"></div>
+        </section>
+        <section class="customise-block">
+          <h3>Interior</h3>
+          <div class="swatch-row" id="interior-swatches"></div>
+        </section>
+        <section class="customise-block">
+          <h3>Wheels</h3>
+          <div class="wheel-row" id="wheel-options"></div>
+        </section>
+        <label class="customise-toggle-row" for="customise-convertible">
+          <span><strong>Convertible</strong><small>Drop the roof and show the interior</small></span>
+          <input type="checkbox" class="switch" id="customise-convertible">
+        </label>
+        <div class="customise-actions">
+          <button class="btn btn-soft" id="customise-reset" type="button">Reset</button>
+          <button class="btn btn-play" id="customise-done" type="button">Done</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen-page" id="screen-profiles" hidden>
+      <header class="page-head">
+        <button class="icon-btn" id="profiles-back" aria-label="Back to settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2>Players</h2>
+        <button class="icon-btn home-icon" id="profiles-home" aria-label="Home, with a fresh reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10 L6.5 20 L17.5 20 L17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </header>
+      <div class="page-inner profiles-inner">
+        <p class="page-footnote">Each player has their own progress, cars, coins and settings on this device. Switching player reloads the game.</p>
+        <div class="profile-list" id="profile-list"></div>
+        <form class="profile-add" id="profile-form">
+          <input class="name-input" id="profile-name-input" maxlength="16" placeholder="New player name" autocomplete="off">
+          <button class="btn btn-play" type="submit">Add player</button>
+        </form>
+        <p class="page-footnote" id="profile-limit">Up to six players.</p>
+      </div>
+    </section>
+
+    <section class="screen screen-page" id="screen-accessibility" hidden>
+      <header class="page-head">
+        <button class="icon-btn" id="access-back" aria-label="Back to settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2>Accessibility</h2>
+        <button class="icon-btn home-icon" id="access-home" aria-label="Home, with a fresh reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10 L6.5 20 L17.5 20 L17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </header>
+      <div class="page-inner access-inner">
+        <section class="card settings-card">
+          <label class="setting-row" for="setting-motion">
+            <span class="setting-copy">
+              <strong>Calmer motion</strong>
+              <small>Reduces shakes and particles. The game also follows your device reduced-motion setting.</small>
+            </span>
+            <input type="checkbox" class="switch" id="setting-motion">
+          </label>
+          <label class="setting-row" for="access-left">
+            <span class="setting-copy">
+              <strong>Left-handed controls</strong>
+              <small>Put the steering wheel on the right and pedals on the left.</small>
+            </span>
+            <input type="checkbox" class="switch" id="access-left">
+          </label>
+          <label class="setting-row" for="access-large">
+            <span class="setting-copy">
+              <strong>Larger text</strong>
+              <small>Bigger questions, scores and result text.</small>
+            </span>
+            <input type="checkbox" class="switch" id="access-large">
+          </label>
+          <label class="setting-row" for="access-read">
+            <span class="setting-copy">
+              <strong>Read questions aloud</strong>
+              <small>Use the device voice to say each maths question.</small>
+            </span>
+            <input type="checkbox" class="switch" id="access-read">
+          </label>
+          <label class="setting-row" for="access-contrast">
+            <span class="setting-copy">
+              <strong>High contrast</strong>
+              <small>Stronger outlines, darker HUD panels and bolder text.</small>
+            </span>
+            <input type="checkbox" class="switch" id="access-contrast">
+          </label>
+        </section>
+        <p class="page-footnote">Accessibility options are saved for the current player.</p>
+      </div>
+    </section>
+
+    <section class="screen screen-page" id="screen-info" hidden>
+      <header class="page-head">
+        <button class="icon-btn" id="info-back" aria-label="Back to garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2>Car info</h2>
+        <button class="icon-btn home-icon" id="info-home" aria-label="Home, with a fresh reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10 L6.5 20 L17.5 20 L17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </header>
+      <div class="page-inner info-inner">
+        <p class="info-note">Real photos are from Wikimedia Commons under free licences. Tap a car for specs, facts and photo credit.</p>
+        <div class="info-grid" id="info-grid"></div>
+        <div class="info-pager">
+          <button class="btn btn-soft btn-small" id="info-prev" type="button">Previous</button>
+          <span id="info-page">Page 1 / 5</span>
+          <button class="btn btn-soft btn-small" id="info-next" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen-page" id="screen-cardetail" hidden>
+      <header class="page-head">
+        <button class="icon-btn" id="cardetail-back" aria-label="Back to car info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2>Car details</h2>
+        <button class="icon-btn home-icon" id="cardetail-home" aria-label="Home, with a fresh reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10 L6.5 20 L17.5 20 L17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </header>
+      <div class="page-inner cardetail-inner">
+        <figure class="car-photo-frame">
+          <img id="car-photo" alt="">
+          <figcaption id="car-photo-credit"></figcaption>
+        </figure>
+        <div class="cardetail-head">
+          <h2 id="car-detail-name">Car</h2>
+          <p id="car-detail-meta">Country</p>
+        </div>
+        <div class="spec-grid" id="car-specs"></div>
+        <section class="car-story-card">
+          <div class="car-story-head">
+            <h3>History &amp; story</h3>
+            <span>One-page read</span>
+          </div>
+          <p class="car-fact" id="car-fact"></p>
+          <div class="car-story" id="car-story"></div>
+        </section>
+        <div class="cardetail-actions">
+          <button class="btn btn-soft" id="car-detail-back" type="button">All cars</button>
+          <button class="btn btn-play" id="car-detail-customise" type="button">Customise</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen-page" id="screen-leaderboard" hidden>
+      <header class="page-head">
+        <button class="icon-btn" id="leaderboard-back" aria-label="Back to home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2>Leaderboard</h2>
+        <button class="icon-btn home-icon" id="leaderboard-home" aria-label="Home, with a fresh reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10 L6.5 20 L17.5 20 L17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </header>
+      <div class="page-inner">
+        <div class="tabs" role="tablist" aria-label="Leaderboard period">
+          <button class="tab is-active" id="tab-weekly" role="tab" aria-selected="true">This week</button>
+          <button class="tab" id="tab-all" role="tab" aria-selected="false">All time</button>
+        </div>
+        <p class="reset-note" id="reset-note">Resets Monday 00:00 UTC</p>
+        <ol class="board" id="board-list"></ol>
+        <p class="board-status" id="board-status">Loading scores…</p>
+        <button class="btn btn-soft" id="board-refresh">Refresh scores</button>
+      </div>
+    </section>
+
+    <section class="screen screen-game" id="screen-game" hidden>
+      <canvas id="scene" class="game-surface" aria-label="Math Racer game scene"></canvas>
+      <div class="hud">
+        <div class="hud-top">
+          <div class="pill pill-time">
+            <span class="pill-label">Time</span>
+            <span class="pill-value" id="hud-time">60</span>
+          </div>
+          <div class="pill pill-score">
+            <span class="pill-label">Score</span>
+            <span class="pill-value" id="hud-score">0</span>
+          </div>
+          <div class="hud-buttons">
+            <button class="icon-btn hud-btn" id="game-home" aria-label="Home, with a fresh reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10 L6.5 20 L17.5 20 L17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="icon-btn hud-btn" id="game-mute" aria-label="Toggle sound" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9 L8 9 L13 5 L13 19 L8 15 L4 15 Z" fill="currentColor"/>
+                <path class="sound-wave" d="M16 8 Q19 12 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path class="sound-wave" d="M18 5.5 Q23 12 18 18.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path class="sound-slash" d="M4 4 L20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button class="icon-btn hud-btn" id="game-pause" aria-label="Pause race">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="question-card" id="question-card" hidden aria-live="polite">
+          <p class="question-kicker">Pick the right gate</p>
+          <p class="question-text" id="question-text">8 × 7 = ?</p>
+          <div class="question-timer"><span id="question-bar"></span></div>
+        </div>
+        <div class="hud-chips">
+          <span class="chip" id="chip-combo" hidden>Combo x2</span>
+          <span class="chip chip-shield" id="chip-shield" hidden>Shield</span>
+          <span class="chip chip-magnet" id="chip-magnet" hidden>Magnet</span>
+          <span class="chip chip-boost" id="chip-boost" hidden>Boost</span>
+          <span class="chip chip-table" id="chip-table">8yo</span>
+          <span class="chip chip-mission" id="chip-mission" hidden>Mission</span>
+          <span class="chip chip-rival" id="chip-rival" hidden>
+            <span id="rival-label">PB</span>
+            <i class="rival-fill" id="rival-fill"></i>
+          </span>
+        </div>
+      </div>
+      <div class="drive-controls" id="drive-controls">
+        <div class="wheel-wrap">
+          <button class="horn-btn" id="horn-btn" type="button" aria-label="Honk the horn">BEEP</button>
+          <canvas
+            class="steering-wheel"
+            id="steering-wheel"
+            width="300"
+            height="300"
+            aria-label="Steering wheel. Drag around it to turn."
+          ></canvas>
+        </div>
+        <div class="drive-right">
+          <div class="speed-badge">
+            <span id="hud-speed">0</span>
+            <small>km/h</small>
+          </div>
+          <div class="pedals" aria-label="Speed controls">
+            <button class="pedal pedal-go" id="pedal-go" type="button" aria-label="Accelerate">
+              <span class="pedal-icon" aria-hidden="true">▲</span>
+              <span>GO</span>
+            </button>
+            <button class="pedal pedal-slow" id="pedal-slow" type="button" aria-label="Slow down">
+              <span class="pedal-icon" aria-hidden="true">▼</span>
+              <span>SLOW</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="coach" id="coach" hidden aria-live="polite">
+        <div class="coach-face" aria-hidden="true">
+          <i class="coach-antenna"></i>
+          <i class="coach-eye"></i>
+          <i class="coach-eye"></i>
+        </div>
+        <p id="coach-text">Let's race!</p>
+      </div>
+      <div class="pause-overlay" id="pause-overlay" hidden>
+        <div class="card pause-card">
+          <h2>Paused</h2>
+          <button class="btn btn-play" id="resume-btn">Resume</button>
+          <button class="btn btn-soft" id="quit-btn">Home</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen-page screen-result" id="screen-result" hidden>
+      <div class="page-inner result-inner">
+        <header class="result-head">
+          <p class="result-kicker">Race complete</p>
+          <h2 class="result-score"><span id="result-score">0</span><small>points</small></h2>
+          <p class="result-table" id="result-table">The Eights</p>
+          <p class="result-car" id="result-car">Bugatti Chiron</p>
+          <div class="result-badges">
+            <span class="medal" id="result-medal" hidden>Bronze medal</span>
+            <span class="pb-badge" id="result-pb" hidden>New personal best!</span>
+            <span class="xp-badge" id="result-xp" hidden>+0 XP</span>
+            <span class="perfect-badge" id="result-perfect" hidden>Perfect run +10</span>
+          </div>
+        </header>
+        <section class="card breakdown-card" aria-label="Score breakdown">
+          <div class="breakdown" id="breakdown"></div>
+        </section>
+        <section class="card missions-card" id="missions-card">
+          <h3>Today's missions</h3>
+          <ul class="mission-list" id="mission-list"></ul>
+          <p class="mission-reward" id="mission-reward"></p>
+        </section>
+        <section class="card stickers-card" id="stickers-card" hidden>
+          <h3>New stickers!</h3>
+          <div class="sticker-grid" id="new-stickers"></div>
+        </section>
+        <section class="card submit-card" id="submit-card">
+          <h3>Add to the leaderboard</h3>
+          <label class="name-label" for="name-input">Racer name</label>
+          <input id="name-input" class="name-input" maxlength="16" autocomplete="nickname" enterkeyhint="done" placeholder="Speedy Sam">
+          <button class="btn btn-play" id="submit-score-btn">Submit score</button>
+          <p class="submit-note" id="submit-note"></p>
+        </section>
+        <p class="practice-note" id="practice-note" hidden>Practice run: math questions are off, so this score is not ranked.</p>
+        <div class="result-actions">
+          <button class="btn btn-play" id="again-btn">Race again</button>
+          <div class="result-actions-row">
+            <button class="btn btn-soft" id="result-home-btn">Home</button>
+            <button class="btn btn-soft" id="result-board-btn">Leaderboard</button>
+            <button class="btn btn-soft" id="share-btn" type="button" disabled>Share</button>
+          </div>
+        </div>
+      </div>
+      <canvas class="confetti-canvas" id="confetti-canvas" aria-hidden="true"></canvas>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

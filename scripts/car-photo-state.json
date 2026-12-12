@@ -1,0 +1,336 @@
+{
+  "credits": {
+    "bugatti": {
+      "file": "./images/cars/bugatti.jpg",
+      "title": "File:2021 Bugatti Chiron Pur Sport SP24 Rear.jpg",
+      "author": "MrWalkr",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2021_Bugatti_Chiron_Pur_Sport_SP24_Rear.jpg"
+    },
+    "koenigsegg": {
+      "file": "./images/cars/koenigsegg.jpg",
+      "title": "File:2023 Koenigsegg Jesko Rear LC24.jpg",
+      "author": "MrWalkr",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Koenigsegg_Jesko_Rear_LC24.jpg"
+    },
+    "mclaren": {
+      "file": "./images/cars/mclaren.jpg",
+      "title": "File:McLaren 720S Orange Rear SCD 24.jpg",
+      "author": "MrWalkr",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:McLaren_720S_Orange_Rear_SCD_24.jpg"
+    },
+    "lamborghini": {
+      "file": "./images/cars/lamborghini.jpg",
+      "title": "File:2013 Lamborghini Aventador Roadster orange rear FOS21.jpg",
+      "author": "MrWalkr",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2013_Lamborghini_Aventador_Roadster_orange_rear_FOS21.jpg"
+    },
+    "zonda": {
+      "file": "./images/cars/zonda.jpg",
+      "title": "File:Pagani Zonda C12S Rear.jpg",
+      "author": "MrWalkr",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pagani_Zonda_C12S_Rear.jpg"
+    },
+    "byd-u9": {
+      "file": "./images/cars/byd-u9.jpg",
+      "title": "File:Yangwang U9 JMS 2025 rear.jpg",
+      "author": "TTTNIS",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Yangwang_U9_JMS_2025_rear.jpg"
+    },
+    "mclaren-speedtail": {
+      "file": "./images/cars/mclaren-speedtail.jpg",
+      "title": "File:2020 McLaren Speedtail 4.0 Rear.jpg",
+      "author": "Liam Walker",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2020_McLaren_Speedtail_4.0_Rear.jpg"
+    },
+    "mclaren-artura": {
+      "file": "./images/cars/mclaren-artura.jpg",
+      "title": "File:McLaren Artura (rear three-quarter view) at Osaka Auto Messe 2026.jpg",
+      "author": "Aos.1905",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:McLaren_Artura_(rear_three-quarter_view)_at_Osaka_Auto_Messe_2026.jpg"
+    },
+    "ferrari-sf90": {
+      "file": "./images/cars/ferrari-sf90.jpg",
+      "title": "File:2025 Ferrari SF90XX Stradale, rear right.jpg",
+      "author": "Mr.choppers",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2025_Ferrari_SF90XX_Stradale,_rear_right.jpg"
+    },
+    "lamborghini-revuelto": {
+      "file": "./images/cars/lamborghini-revuelto.jpg",
+      "title": "File:2023 Lamborghini Revuelto Rear.jpg",
+      "author": "MrWalkr",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Lamborghini_Revuelto_Rear.jpg"
+    },
+    "pagani-huayra": {
+      "file": "./images/cars/pagani-huayra.jpg",
+      "title": "File:2013 Pagani Huayra V Edizione GoT24 low rear.jpg",
+      "author": "MrWalkr",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2013_Pagani_Huayra_V_Edizione_GoT24_low_rear.jpg"
+    },
+    "porsche-911-gt3": {
+      "file": "./images/cars/porsche-911-gt3.jpg",
+      "title": "File:2023 Porsche 911 GT3 RS Rear HCC23.jpg",
+      "author": "MrWalkr",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Porsche_911_GT3_RS_Rear_HCC23.jpg"
+    },
+    "mercedes-amg-gt": {
+      "file": "./images/cars/mercedes-amg-gt.jpg",
+      "title": "File:2023 Mercedes-AMG GT Black Series V8 Bi-Turbo in Magma Beam Orange, rear right, 06-02-2024.jpg",
+      "author": "Ethan Llamas",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Mercedes-AMG_GT_Black_Series_V8_Bi-Turbo_in_Magma_Beam_Orange,_rear_right,_06-02-2024.jpg"
+    },
+    "maserati-mc20": {
+      "file": "./images/cars/maserati-mc20.jpg",
+      "title": "File:Maserati MC20 (7BA-MC30) rear.jpg",
+      "author": "Tokumeigakarinoaoshima",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Maserati_MC20_(7BA-MC30)_rear.jpg"
+    },
+    "audi-r8": {
+      "file": "./images/cars/audi-r8.jpg",
+      "title": "File:2018 Audi R8 Coupe V10 plus Rear.jpg",
+      "author": "Vauxford",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2018_Audi_R8_Coupe_V10_plus_Rear.jpg"
+    },
+    "dodge-viper": {
+      "file": "./images/cars/dodge-viper.jpg",
+      "title": "File:2016 Dodge Viper ACR with Extreme Aero package, rear left, 06-16-2024.jpg",
+      "author": "MercurySable99",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2016_Dodge_Viper_ACR_with_Extreme_Aero_package,_rear_left,_06-16-2024.jpg"
+    },
+    "nissan-gtr": {
+      "file": "./images/cars/nissan-gtr.jpg",
+      "title": "File:Nissan GT-R (CBA-R35) rear.jpg",
+      "author": "Tokumeigakarinoaoshima",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Nissan_GT-R_(CBA-R35)_rear.jpg"
+    },
+    "toyota-supra": {
+      "file": "./images/cars/toyota-supra.jpg",
+      "title": "File:Dülmen, Auto Bertels, Toyota GR Supra -- 2021 -- 9544.jpg",
+      "author": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Auto_Bertels,_Toyota_GR_Supra_--_2021_--_9544.jpg"
+    },
+    "honda-nsx": {
+      "file": "./images/cars/honda-nsx.jpg",
+      "title": "File:Honda NSX GT3 IAA 2017 - Rear.jpg",
+      "author": "MarcelX42",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Honda_NSX_GT3_IAA_2017_-_Rear.jpg"
+    },
+    "rimac-nevera": {
+      "file": "./images/cars/rimac-nevera.jpg",
+      "title": "File:Rimac Nevera in Bridgehampton, rear left.jpg",
+      "author": "Mr.choppers",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rimac_Nevera_in_Bridgehampton,_rear_left.jpg"
+    },
+    "aston-valkyrie": {
+      "file": "./images/cars/aston-valkyrie.jpg",
+      "title": "File:2023 Aston Martin Valkyrie Rear O.jpg",
+      "author": "MrWalkr",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Aston_Martin_Valkyrie_Rear_O.jpg"
+    },
+    "lotus-emira": {
+      "file": "./images/cars/lotus-emira.jpg",
+      "title": "File:2024 Lotus Emira First Edition in Mist White, rear right.jpg",
+      "author": "Ethan Llamas",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_Lotus_Emira_First_Edition_in_Mist_White,_rear_right.jpg"
+    },
+    "f1-apex": {
+      "file": "./images/cars/f1-apex.jpg",
+      "title": "File:Rear wing f1 n.jpg",
+      "author": "Rick Dikeman ( Rdikeman at English Wikipedia )",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Rear_wing_f1_n.jpg"
+    },
+    "mclaren-w1": {
+      "file": "./images/cars/mclaren-w1.jpg",
+      "title": "File:2024 McLaren W1 SP25.jpg",
+      "author": "MrWalkr",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2024_McLaren_W1_SP25.jpg"
+    },
+    "f1-rosso": {
+      "file": "./images/cars/f1-rosso.jpg",
+      "title": "File:Rear wing f1 n.jpg",
+      "author": "Rick Dikeman ( Rdikeman at English Wikipedia )",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Rear_wing_f1_n.jpg"
+    },
+    "f1-silver": {
+      "file": "./images/cars/f1-silver.jpg",
+      "title": "File:Marussia F1 car rear (7448440280).jpg",
+      "author": "David Precious from Stevenage, Herts, England",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Marussia_F1_car_rear_(7448440280).jpg"
+    },
+    "f1-papaya": {
+      "file": "./images/cars/f1-papaya.jpg",
+      "title": "File:McLaren MP4-9 Rear Wing 02 at Formula 1 Exhibition, London.jpg",
+      "author": "Hullian111",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:McLaren_MP4-9_Rear_Wing_02_at_Formula_1_Exhibition,_London.jpg"
+    },
+    "golf": {
+      "file": "./images/cars/golf.jpg",
+      "title": "File:Volkswagen Golf Mk6 3-door hatchback (1).jpg",
+      "author": "Antonio Kless",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_Mk6_3-door_hatchback_(1).jpg"
+    },
+    "ford-gt": {
+      "file": "./images/cars/ford-gt.jpg",
+      "title": "File:2017 Ford GT LeMans Racecar (45331846451).jpg",
+      "author": "Sicnag",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2017_Ford_GT_LeMans_Racecar_(45331846451).jpg"
+    },
+    "corvette-z06": {
+      "file": "./images/cars/corvette-z06.jpg",
+      "title": "File:Chevrolet Corvette Z06 3LZ Cabriolet (C8, 2022) (52339134154).jpg",
+      "author": "Charles from Port Chester, New York",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chevrolet_Corvette_Z06_3LZ_Cabriolet_(C8,_2022)_(52339134154).jpg"
+    }
+  },
+  "attempts": {
+    "bugatti": {
+      "count": 3
+    },
+    "koenigsegg": {
+      "count": 3
+    },
+    "mclaren": {
+      "count": 3
+    },
+    "lamborghini": {
+      "count": 3
+    },
+    "zonda": {
+      "count": 2
+    },
+    "byd-u9": {
+      "count": 2
+    },
+    "mclaren-speedtail": {
+      "count": 2
+    },
+    "mclaren-artura": {
+      "count": 2
+    },
+    "ferrari-sf90": {
+      "count": 1
+    },
+    "maserati-mc20": {
+      "count": 2
+    },
+    "lamborghini-revuelto": {
+      "count": 1
+    },
+    "pagani-huayra": {
+      "count": 1
+    },
+    "porsche-911-gt3": {
+      "count": 1
+    },
+    "mercedes-amg-gt": {
+      "count": 1
+    },
+    "audi-r8": {
+      "count": 1
+    },
+    "dodge-viper": {
+      "count": 1
+    },
+    "nissan-gtr": {
+      "count": 1
+    },
+    "toyota-supra": {
+      "count": 1
+    },
+    "honda-nsx": {
+      "count": 1
+    },
+    "rimac-nevera": {
+      "count": 1
+    },
+    "aston-valkyrie": {
+      "count": 1
+    },
+    "lotus-emira": {
+      "count": 1
+    },
+    "f1-apex": {
+      "count": 1
+    },
+    "mclaren-w1": {
+      "count": 1
+    },
+    "f1-rosso": {
+      "count": 1
+    },
+    "f1-silver": {
+      "count": 1
+    },
+    "f1-papaya": {
+      "count": 1
+    },
+    "golf": {
+      "count": 1
+    },
+    "ford-gt": {
+      "count": 1
+    },
+    "corvette-z06": {
+      "count": 1
+    }
+  }
+}
